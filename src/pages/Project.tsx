@@ -118,7 +118,7 @@ export function ProjectPage() {
                 className="aspect-[16/9] w-full rounded-[20px] object-cover object-top"
               />
               <figcaption className="px-3 pt-3 pb-2 text-[12px] text-body">
-                {project.shotAlt} — captured from the running build.
+                Captured from the running build: {project.name}.
               </figcaption>
             </figure>
           </Reveal>

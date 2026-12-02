@@ -58,9 +58,9 @@ export const HOME = {
   },
   work: {
     eyebrow: 'Selected work',
-    title: 'Three of the six are live.',
+    title: 'Two of the four are live.',
     lead: 'Every project links to its repository, and where it is deployed, to the running site. The screenshots here are taken from those sites and apps.',
-    cta: 'All six projects',
+    cta: 'All four projects',
   },
   how: {
     eyebrow: 'How I work',
@@ -76,7 +76,7 @@ export const HOME = {
       },
       {
         title: 'Ship in both languages',
-        body: 'KodiSalama is Kiswahili-first, and the portfolio models a translation per language instead of duplicating every page.',
+        body: 'KodiSalama is Kiswahili-first — vyumba, wapangaji, malipo — so a landlord reads the app in the language they already use.',
       },
       {
         title: 'Leave the README behind',
@@ -87,7 +87,7 @@ export const HOME = {
   live: {
     eyebrow: 'Live now',
     title: 'Click through the real thing.',
-    note: 'Three sites are deployed and one app is on GitHub Releases. Every screenshot on this site comes from one of them.',
+    note: 'Two sites are deployed and one app is on GitHub Releases. Every screenshot on this site comes from one of them.',
   },
   cta: {
     eyebrow: 'Contact',
@@ -382,7 +382,7 @@ export const CONTACT = {
     },
     {
       q: 'Do you work in English and Kiswahili?',
-      a: 'Yes. The eye app, the rent app and the portfolio all ship with both languages, and I answer in either.',
+      a: 'Yes. The eye app and the rent app both ship in Kiswahili and English, and I answer in either.',
     },
   ],
 }

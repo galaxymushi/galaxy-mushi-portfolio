@@ -3,8 +3,12 @@ import { useMemo, useState } from 'react'
 import { Chip } from '../components/Badge'
 import { ProjectCard } from '../components/ProjectCard'
 import { Reveal } from '../components/Reveal'
-import { PROJECTS, PROJECT_KINDS, type ProjectKind } from '../data'
+import { PROJECTS, type ProjectKind } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+
+// Only offer a filter that has something behind it: the list is built from the
+// projects that exist, so removing a project cannot leave an empty chip.
+const KINDS: ('All' | ProjectKind)[] = ['All', ...new Set(PROJECTS.map((p) => p.kind))]
 
 export function Work() {
   useDocumentTitle('Work')
@@ -28,7 +32,7 @@ export function Work() {
       <section className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8 sm:pb-24">
         <div className="flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
           <div role="group" aria-label="Filter projects by type" className="flex flex-wrap gap-2">
-            {PROJECT_KINDS.map((k) => (
+            {KINDS.map((k) => (
               <Chip key={k} active={kind === k} onClick={() => setKind(k)}>
                 {k}
               </Chip>

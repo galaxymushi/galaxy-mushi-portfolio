@@ -7,6 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
+    "deploy:pages": "vite build && node scripts/postbuild.mjs && wrangler pages deploy dist/client --project-name galaxy-mushi",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

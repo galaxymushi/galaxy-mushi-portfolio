@@ -5,7 +5,7 @@ import { cx } from '../lib/cx'
 
 /**
  * The mark is Galaxy's own portrait: a round photo tile next to the wordmark.
- * public/favicon.svg keeps the orbit glyph for the browser tab.
+ * The browser tab uses the same photo, cropped in public/favicon-32.png.
  */
 export function LogoMark({ className }: { className?: string }) {
   return (

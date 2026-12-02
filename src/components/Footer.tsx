@@ -76,7 +76,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {FOOTER.legal}
           </p>
-          <p>Written in English and Kiswahili.</p>
+          <p>Portfolio in English, projects in English and Kiswahili.</p>
         </div>
       </div>
     </footer>
