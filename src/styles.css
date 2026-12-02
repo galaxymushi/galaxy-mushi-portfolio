@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+
+/*
+  Galaxy Mushi design system, adapted from the tour-operator reference:
+  cream paper, navy ink panels, peach highlights, big rounded frames.
+  Bricolage Grotesque carries display type; Instrument Sans carries body and UI.
+  Both are self-hosted variable fonts (latin subset).
+*/
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f7f5f1;
+  --color-surface: #ffffff;
+  --color-sand: #efe9e0;
+  --color-sand-2: #e7dfd3;
+  --color-line: #e4ded4;
+  --color-line-strong: #cfc7ba;
+  --color-ink: #36425e;
+  --color-ink-2: #2a344b;
+  --color-body: #586073;
+  --color-faint: #8a909d;
+  --color-brand: #3e5b93;
+  --color-brand-2: #324c7d;
+  --color-brand-soft: #e3e9f4;
+  --color-peach: #fde3c6;
+  --color-peach-2: #f6cfa4;
+  --color-slate: #46536d;
+  --color-sun: #e39a52;
+  --color-success: #2f6b4f;
+  --color-success-soft: #e2f0e7;
+  --color-danger: #b23b2e;
+  --color-danger-soft: #f8e4e1;
+  --color-scrim: #1d1a16;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+
+  --shadow-card: 0 1px 2px #36425e0f, 0 10px 30px -12px #36425e29;
+  --shadow-lift: 0 2px 4px #36425e14, 0 24px 48px -18px #36425e47;
+  --shadow-glass: inset 0 1px 0 #ffffff40, 0 8px 24px -10px #00000040;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+
+  --animate-rise: rise 0.9s var(--ease-out-soft) both;
+  --animate-marquee: marquee 46s linear infinite;
+  --animate-fade-in: fade-in 0.4s var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* Hover only where a pointer exists. */
+@custom-variant hov {
+  @media (hover: hover) {
+    &:hover { @slot; }
+  }
+}
+@custom-variant group-hov {
+  @media (hover: hover) {
+    &:is(:where(.group):hover *) { @slot; }
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Marker highlights inside headlines: one clean block per wrapped line. */
+  .display > span {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  ::selection {
+    background: var(--color-peach);
+    color: var(--color-ink-2);
+  }
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  .on-dark:focus-visible,
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Bricolage Grotesque headlines: heavy, tight, slightly condensed. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+/* Small tracked caps over a headline. */
+@utility eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Hero and section panels in the reference's deep navy. */
+@utility ink-panel {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(120% 120% at 88% -10%, #50608b 0%, #36425e 46%, #232c40 100%);
+  color: #fff;
+}
+
+/* Wraps the two copies of the marquee row. */
+@utility marquee-track {
+  display: flex;
+  width: max-content;
+  animation: var(--animate-marquee);
+  &:hover { animation-play-state: paused; }
+}
