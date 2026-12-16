@@ -1,0 +1,26 @@
+name: Deploy school-management to Cloudflare Pages
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: galaxymushi/school-management
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE1_API_TOKEN }}
+          accountId: 699c02c3b4ae3c4af1b818caf69c9115
+          projectName: school-management-3hb
+          directory: out
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
