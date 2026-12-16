@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  statuses: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -28,7 +32,7 @@ jobs:
         run: |
           LEN=0
           if [ -n "$CLOUDFLARE_API_TOKEN" ]; then LEN=${#CLOUDFLARE_API_TOKEN}; fi
-          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="pending" -f context="token-check" -f description="Cloudflare token length $LEN" || true
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="pending" -f context="token-check" -f description="Cloudflare token length $LEN"
       - name: Deploy to Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
