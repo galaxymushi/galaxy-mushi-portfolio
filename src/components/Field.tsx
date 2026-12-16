@@ -4,7 +4,7 @@ import { cloneElement, isValidElement, useId, type InputHTMLAttributes, type Rea
 import { cx } from '../lib/cx'
 
 const control =
-  'w-full rounded-[var(--radius-sm)] border border-line-strong bg-paper px-4 text-[15px] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-ink/40 focus:border-brand focus:shadow-[0_0_0_3px_rgb(62_91_147/0.16)] focus:outline-none disabled:cursor-not-allowed disabled:bg-sand disabled:text-faint aria-invalid:border-danger aria-invalid:focus:shadow-[0_0_0_3px_rgb(178_59_46/0.16)]'
+  'w-full rounded-[var(--radius-sm)] border border-line-strong bg-white/5 px-4 text-[15px] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-brand/50 focus:border-brand focus:shadow-[0_0_0_3px_rgb(139_123_255/0.25)] focus:outline-none disabled:cursor-not-allowed disabled:bg-sand disabled:text-faint aria-invalid:border-danger aria-invalid:focus:shadow-[0_0_0_3px_rgb(255_123_114/0.22)]'
 
 /** Label + control + hint/error, wired with ids so screen readers announce the error. */
 export function Field({ label, hint, error, children, optional, className }: { label: string; hint?: string; error?: string; optional?: boolean; children: ReactElement<Record<string, unknown>>; className?: string }) {
