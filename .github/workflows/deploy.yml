@@ -21,6 +21,14 @@ jobs:
         run: bun run typecheck
       - name: Build
         run: bun run build
+      - name: Report token
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LEN=0
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then LEN=${#CLOUDFLARE_API_TOKEN}; fi
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="pending" -f context="token-check" -f description="Cloudflare token length $LEN" || true
       - name: Deploy to Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
