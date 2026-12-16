@@ -8,9 +8,9 @@ import { Logo } from './Logo'
 
 export function Footer() {
   return (
-    <footer className="mt-16 bg-ink-2 text-white on-dark sm:mt-20">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="grid gap-8 border-b border-white/12 py-14 sm:py-16 lg:grid-cols-[1.35fr_auto] lg:items-end">
+    <footer className="mt-16 border-t border-white/10 bg-[#04050a] text-white on-dark sm:mt-20">
+      <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+        <div className="grid gap-8 border-b border-white/10 py-14 sm:py-16 lg:grid-cols-[1.35fr_auto] lg:items-end">
           <div className="flex flex-col gap-4">
             <p className="eyebrow text-peach">{BRAND.role}</p>
             <h2 className="display max-w-2xl text-[clamp(1.9rem,1.3rem+2.1vw,3rem)] text-white">{FOOTER.ctaTitle}</h2>
@@ -72,7 +72,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-white/12 py-6 text-[12.5px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-[12.5px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {FOOTER.legal}
           </p>
