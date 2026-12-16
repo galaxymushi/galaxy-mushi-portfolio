@@ -25,18 +25,29 @@ jobs:
         run: bun run typecheck
       - name: Build
         run: bun run build
-      - name: Report token
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 699c02c3b4ae3c4af1b818caf69c9115
+        run: |
+          bunx wrangler pages deploy dist/client --project-name galaxy-mushi --branch main > deploy.log 2>&1 || { cat deploy.log; exit 1; }
+      - name: Report result
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.deploy.outcome }}
         run: |
-          LEN=0
-          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then LEN=${#CLOUDFLARE_API_TOKEN}; fi
-          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="pending" -f context="token-check" -f description="Cloudflare token length $LEN"
-      - name: Deploy to Cloudflare Pages
-        if: env.CLOUDFLARE_API_TOKEN != ''
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
-          accountId: 699c02c3b4ae3c4af1b818caf69c9115
-          command: pages deploy dist/client --project-name galaxy-mushi --branch main
+          STATE="pending"
+          DESC="Token missing"
+          if [ "$OUTCOME" = "success" ]; then
+            STATE="success"
+            DESC="Deploy OK"
+          elif [ "$OUTCOME" = "failure" ]; then
+            STATE="failure"
+            CLEAN=$(sed 's/\x1b\[[0-9;]*m//g' deploy.log | tr -d '\r')
+            MSG=$(printf '%s\n' "$CLEAN" | grep -iE 'error|invalid|forbidden|not found|10000|unauthorized|authentication' | head -n 2 | tr '\n' ' ' | cut -c1-130)
+            if [ -z "$MSG" ]; then MSG=$(printf '%s\n' "$CLEAN" | tail -n 4 | tr '\n' ' ' | cut -c1-130); fi
+            DESC="$MSG"
+          fi
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="$STATE" -f context="deploy-check" -f description="$DESC"
