@@ -17,7 +17,7 @@ export function ProjectVisual({ project, className, hero = false }: { project: P
   return (
     <div className={cx('relative overflow-hidden rounded-[var(--radius-lg)] bg-sand', className)}>
       {project.shots ? (
-        <div className="flex size-full items-end justify-center gap-3 bg-[radial-gradient(120%_120%_at_50%_0%,#46536d_0%,#2a344b_60%,#1d2436_100%)] px-4 pt-5">
+        <div className="flex size-full items-end justify-center gap-3 bg-[radial-gradient(120%_120%_at_50%_0%,#3a3f78_0%,#1a1d3a_55%,#0c0f19_100%)] px-4 pt-5">
           {project.shots.map((shot) => (
             <img
               key={shot.src}
@@ -48,7 +48,7 @@ export function ProjectVisual({ project, className, hero = false }: { project: P
         />
       ) : (
         <div className="flex size-full flex-col items-center justify-center gap-4 px-6 text-center">
-          <span className="grid size-12 place-items-center rounded-full bg-white text-brand">
+          <span className="grid size-12 place-items-center rounded-full border border-white/10 bg-white/5 text-brand-2">
             <AppIcon name={project.icon} className="size-5" />
           </span>
           <p className="max-w-[26ch] text-[12.5px] leading-relaxed text-body">{project.visualNote}</p>
@@ -67,11 +67,11 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       to={`/work/${project.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-line bg-surface transition-[border-color,box-shadow,transform] duration-[var(--duration-base)] hov:-translate-y-1 hov:border-line-strong hov:shadow-lift"
+      className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-white/10 bg-surface/70 transition-[border-color,box-shadow,transform] duration-[var(--duration-base)] hov:-translate-y-1 hov:border-brand/50 hov:shadow-lift"
     >
       <div className="relative p-2.5 pb-0">
         <ProjectVisual project={project} className="aspect-[16/10]" />
-        <span className="absolute top-5 right-5 grid size-9 place-items-center rounded-full bg-white/92 text-ink shadow-[var(--shadow-glass)] transition-colors duration-[var(--duration-base)] group-hov:bg-ink group-hov:text-white">
+        <span className="absolute top-5 right-5 grid size-9 place-items-center rounded-full bg-white/10 text-ink ring-1 ring-white/15 backdrop-blur transition-colors duration-[var(--duration-base)] group-hov:bg-brand group-hov:text-white">
           <ArrowUpRight className="size-4" aria-hidden />
         </span>
       </div>
@@ -85,10 +85,10 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="text-[14px] leading-relaxed text-body">{project.tagline}</p>
         <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-3">
           {project.stack.slice(0, 3).map((t) => (
-            <TechChip key={t} name={t} />
+            <TechChip key={t} name={t} className="border-white/10 bg-white/5 text-ink/80" />
           ))}
           {project.stack.length > 3 && (
-            <span className="rounded-full border border-line bg-paper px-2.5 py-1 text-[11.5px] font-medium text-faint">
+            <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11.5px] font-medium text-faint">
               +{project.stack.length - 3}
             </span>
           )}
