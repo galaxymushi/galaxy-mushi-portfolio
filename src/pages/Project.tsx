@@ -35,7 +35,7 @@ export function ProjectPage() {
         <div className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="peach">{project.kind}</Badge>
+              <Badge tone="brand">{project.kind}</Badge>
               <span className="text-[12.5px] font-medium text-faint">{project.year}</span>
             </div>
             <h1 className="display mt-4 text-[clamp(2.4rem,1.55rem+3.1vw,4.2rem)] text-ink">{project.name}</h1>
@@ -56,20 +56,20 @@ export function ProjectPage() {
             </div>
           </div>
 
-          <dl className="grid grid-cols-2 gap-5 rounded-[22px] bg-sand p-6">
+          <dl className="grid grid-cols-2 gap-5 rounded-[22px] border border-white/10 bg-surface/70 p-6">
             <div>
-              <dt className="text-[11px] font-semibold tracking-[0.13em] text-ink/45 uppercase">Role</dt>
+              <dt className="text-[11px] font-semibold tracking-[0.13em] text-faint uppercase">Role</dt>
               <dd className="mt-1.5 text-[13.5px] font-semibold text-ink">{project.role}</dd>
             </div>
             <div>
-              <dt className="text-[11px] font-semibold tracking-[0.13em] text-ink/45 uppercase">Year</dt>
+              <dt className="text-[11px] font-semibold tracking-[0.13em] text-faint uppercase">Year</dt>
               <dd className="mt-1.5 text-[13.5px] font-semibold text-ink">{project.year}</dd>
             </div>
-            <div className="col-span-2 border-t border-line-strong/60 pt-4">
-              <dt className="text-[11px] font-semibold tracking-[0.13em] text-ink/45 uppercase">Stack</dt>
+            <div className="col-span-2 border-t border-white/10 pt-4">
+              <dt className="text-[11px] font-semibold tracking-[0.13em] text-faint uppercase">Stack</dt>
               <dd className="mt-2.5 flex flex-wrap gap-1.5">
                 {project.stack.map((t) => (
-                  <TechChip key={t} name={t} className="bg-surface" />
+                  <TechChip key={t} name={t} className="border-white/10 bg-white/5 text-ink/80" />
                 ))}
               </dd>
             </div>
@@ -80,7 +80,7 @@ export function ProjectPage() {
       <section className="mx-auto max-w-[1280px] px-5 sm:px-8">
         {project.shots ? (
           <Reveal>
-            <figure className="ink-panel overflow-hidden rounded-[26px] px-5 pt-8 sm:px-10 sm:pt-10">
+            <figure className="ink-panel overflow-hidden rounded-[26px] border border-white/10 px-5 pt-8 sm:px-10 sm:pt-10">
               <div className="flex items-end justify-center gap-3 sm:gap-6">
                 {project.shots.map((shot) => (
                   <img
@@ -100,7 +100,7 @@ export function ProjectPage() {
           </Reveal>
         ) : project.cover ? (
           <Reveal>
-            <figure className="overflow-hidden rounded-[26px] border border-line bg-sand p-2">
+            <figure className="overflow-hidden rounded-[26px] border border-white/10 bg-surface/70 p-2">
               <ProjectCover project={project} className="aspect-[16/9] rounded-[20px]" />
               <figcaption className="px-3 pt-3 pb-2 text-[12px] text-body">
                 {project.name} — the live build sits behind a landlord login, so this is its cover rather than an empty dashboard.
@@ -109,7 +109,7 @@ export function ProjectPage() {
           </Reveal>
         ) : project.shot ? (
           <Reveal>
-            <figure className="overflow-hidden rounded-[26px] border border-line bg-sand p-2">
+            <figure className="overflow-hidden rounded-[26px] border border-white/10 bg-surface/70 p-2">
               <img
                 src={project.shot}
                 alt={project.shotAlt ?? `${project.name} screenshot`}
@@ -123,7 +123,7 @@ export function ProjectPage() {
             </figure>
           </Reveal>
         ) : (
-          <p className="rounded-[20px] border border-line bg-sand px-5 py-4 text-[13.5px] text-body">{project.visualNote}</p>
+          <p className="rounded-[20px] border border-white/10 bg-surface/70 px-5 py-4 text-[13.5px] text-body">{project.visualNote}</p>
         )}
       </section>
 
@@ -138,12 +138,12 @@ export function ProjectPage() {
             ))}
           </div>
 
-          <div className="h-fit rounded-[22px] bg-sand p-6 sm:p-7">
-            <p className="eyebrow text-brand">What it does</p>
+          <div className="h-fit rounded-[22px] border border-white/10 bg-surface/70 p-6 sm:p-7">
+            <p className="eyebrow text-brand-2">What it does</p>
             <ul className="mt-4 flex flex-col gap-3.5">
               {project.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-3">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-surface text-brand">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand/15 text-brand-2">
                     <Check className="size-3.5" aria-hidden />
                   </span>
                   <span className="text-[13.5px] leading-relaxed text-ink">{h}</span>
@@ -155,14 +155,14 @@ export function ProjectPage() {
       </section>
 
       <section className="mx-auto max-w-[1280px] px-5 pb-4 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-10">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-10">
           <div>
-            <p className="eyebrow text-brand">Next project</p>
+            <p className="eyebrow text-brand-2">Next project</p>
             <p className="display mt-2 text-[clamp(1.5rem,1.25rem+1.2vw,2.1rem)] text-ink">{next.name}</p>
           </div>
           <Link
             to={`/work/${next.slug}`}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13.5px] font-semibold text-white transition-colors hov:bg-ink-2"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[13.5px] font-semibold text-[#07090f] transition-colors hov:bg-white/90"
           >
             Take a look
             <ArrowRight className="size-4" aria-hidden />
