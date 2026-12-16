@@ -21,13 +21,13 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          npx wrangler pages deploy out --project-name school-management-3hb --branch main > deploy.log 2>&1 || { cat deploy.log; exit 1; }
-      - name: Upload log on failure
-        if: failure()
-        run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git add deploy.log
-          git commit -m "deploy log" || true
-          git push || true
+          npx wrangler pages deploy out --project-name school-management-3hb --branch main > deploy.log 2>&1
+          STATUS=$?
+          if [ $STATUS -ne 0 ]; then
+            cat deploy.log
+            gh issue create --repo galaxymushi/galaxy-mushi-portfolio --title "Deploy school-management failed" --body "$(cat deploy.log | head -c 6000)" || true
+            exit 1
+          fi
