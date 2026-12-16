@@ -259,8 +259,8 @@ export const PROJECTS: Project[] = [
       { label: 'Live site', href: 'https://galaxymushi.github.io/optsam-eye-care-website/' },
       { label: 'Source', href: 'https://github.com/galaxymushi/optsam-eye-care-website' },
     ],
-    shot: '/images/work/optsam-eye-care.webp',
-    shotAlt: 'The Optsam Eye Care home page: Clear vision. Better living. over a dark green header and a cream page',
+    shot: '/images/work/optsam-eye-care.jpg',
+    shotAlt: 'The Optsam Eye Care home page: A practice, not just a counter, with a photo of an optometrist examining a patient',
     featured: true,
   },
   {
