@@ -20,4 +20,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npx wrangler pages deploy out --project-name school-management-3hb --branch main
+      - name: Deploy
+        run: |
+          npx wrangler pages deploy out --project-name school-management-3hb --branch main > deploy.log 2>&1 || { cat deploy.log; exit 1; }
+      - name: Upload log on failure
+        if: failure()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add deploy.log
+          git commit -m "deploy log" || true
+          git push || true
