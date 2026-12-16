@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   statuses: write
+  issues: write
 
 jobs:
   deploy:
@@ -49,5 +50,7 @@ jobs:
             MSG=$(printf '%s\n' "$CLEAN" | grep -iE 'error|invalid|forbidden|not found|10000|unauthorized|authentication' | head -n 2 | tr '\n' ' ' | cut -c1-130)
             if [ -z "$MSG" ]; then MSG=$(printf '%s\n' "$CLEAN" | tail -n 4 | tr '\n' ' ' | cut -c1-130); fi
             DESC="$MSG"
+            BODY=$(printf '%s\n' "$CLEAN" | tail -c 4000)
+            gh issue create --repo "${{ github.repository }}" --title "Deploy failed $(date -u +%Y-%m-%dT%H:%MZ)" --body "$BODY" || true
           fi
           gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="$STATE" -f context="deploy-check" -f description="$DESC"
