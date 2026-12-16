@@ -11,12 +11,12 @@ const base =
   'relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-semibold transition-[background-color,color,border-color,transform,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out-soft)] active:translate-y-px disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45'
 
 const variants: Record<ButtonVariant, string> = {
-  brand: 'bg-brand text-white hov:bg-brand-2',
-  ink: 'bg-ink text-white hov:bg-ink-2',
-  sun: 'bg-sun text-ink-2 hov:bg-peach-2',
-  light: 'bg-white text-ink shadow-[var(--shadow-glass)] hov:bg-paper',
-  outline: 'border border-line-strong bg-transparent text-ink hov:border-ink hov:bg-sand',
-  ghost: 'text-ink hov:bg-sand',
+  brand: 'bg-brand text-white shadow-[0_10px_30px_-12px_rgb(139_123_255/0.9)] hov:bg-brand-2 hov:text-[#07090f]',
+  ink: 'bg-ink text-[#07090f] hov:bg-white',
+  sun: 'bg-peach text-[#07090f] hov:bg-peach-2',
+  light: 'bg-white text-[#07090f] shadow-[var(--shadow-glass)] hov:bg-white/90',
+  outline: 'border border-line-strong bg-white/5 text-ink hov:border-brand/60 hov:bg-brand/10',
+  ghost: 'text-ink hov:bg-white/5',
 }
 
 const sizes: Record<ButtonSize, string> = {
@@ -82,7 +82,7 @@ export function IconButton({
     <button
       type="button"
       className={cx(
-        'inline-flex shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-[background-color,border-color,color,transform] duration-[var(--duration-fast)] active:scale-95 hov:border-ink hov:bg-ink hov:text-white disabled:pointer-events-none disabled:opacity-40',
+        'inline-flex shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-[background-color,border-color,color,transform] duration-[var(--duration-fast)] active:scale-95 hov:border-ink hov:bg-ink hov:text-base disabled:pointer-events-none disabled:opacity-40',
         size === 'md' ? 'size-11' : 'size-10',
         className,
       )}
