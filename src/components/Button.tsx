@@ -82,7 +82,7 @@ export function IconButton({
     <button
       type="button"
       className={cx(
-        'inline-flex shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-[background-color,border-color,color,transform] duration-[var(--duration-fast)] active:scale-95 hov:border-ink hov:bg-ink hov:text-base disabled:pointer-events-none disabled:opacity-40',
+        'inline-flex shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-[background-color,border-color,color,transform] duration-[var(--duration-fast)] active:scale-95 hov:border-white hov:bg-white hov:text-[#07090f] disabled:pointer-events-none disabled:opacity-40',
         size === 'md' ? 'size-11' : 'size-10',
         className,
       )}
