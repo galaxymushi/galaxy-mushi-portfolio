@@ -80,11 +80,11 @@ export function Home() {
                 <span className="w-12" aria-hidden />
               </div>
               <img
-                src="/images/work/optsam-eye-care.webp"
-                alt="The Optsam Eye Care home page: Clear vision. Better living. over a dark green header and a cream page"
-                width={1280}
-                height={800}
-                className="aspect-[16/9] w-full rounded-[16px] object-cover object-top"
+                src="/images/work/optsam-eye-care.jpg"
+                alt="The Optsam Eye Care home page: A practice, not just a counter, with a photo of an optometrist examining a patient"
+                width={1600}
+                height={732}
+                className="w-full rounded-[16px]"
               />
               <figcaption className="sr-only">Optsam Eye Care — live on GitHub Pages</figcaption>
             </figure>
