@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  statuses: write
 
 jobs:
   update:
@@ -17,14 +18,25 @@ jobs:
       - name: Fetch screenshot and commit
         run: |
           set -euo pipefail
-          curl -sL "https://api.microlink.io/?url=https%3A%2F%2Fgalaxymushi.github.io%2Foptsam-eye-care-website%2F&screenshot=true&meta=false&scroll=.why&viewport.width=1600&viewport.height=732&viewport.deviceScaleFactor=1" -o /tmp/shot.json
-          URL=$(jq -r '.data.screenshot.url' /tmp/shot.json)
-          echo "Screenshot: $URL"
-          curl -sL "$URL" -o /tmp/shot.png
-          convert /tmp/shot.png -quality 82 -define webp:method=6 public/images/work/optsam-eye-care.webp
-          ls -l public/images/work/optsam-eye-care.webp
+          curl -sL "https://api.microlink.io/?url=https%3A%2F%2Fgalaxymushi.github.io%2Foptsam-eye-care-website%2F&screenshot=true&screenshot.type=jpeg&screenshot.quality=85&meta=false&scroll=.why&viewport.width=1600&viewport.height=732&viewport.deviceScaleFactor=1" -o /tmp/shot.json
+          cat /tmp/shot.json
+          URL=$(jq -r '.data.screenshot.url // empty' /tmp/shot.json)
+          test -n "$URL"
+          curl -sL "$URL" -o public/images/work/optsam-eye-care.jpg
+          file public/images/work/optsam-eye-care.jpg
+          ls -l public/images/work/optsam-eye-care.jpg
+          git rm -q public/images/work/optsam-eye-care.webp || true
+          sed -i "s#/images/work/optsam-eye-care.webp#/images/work/optsam-eye-care.jpg#" src/data.ts
+          sed -i "s#shotAlt: 'The Optsam Eye Care home page: Clear vision. Better living. over a dark green header and a cream page'#shotAlt: 'The Optsam Eye Care home page: A practice, not just a counter, with a photo of an optometrist examining a patient'#" src/data.ts
+          grep -n optsam-eye-care src/data.ts
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/images/work/optsam-eye-care.webp
-          git commit -m "Update Optsam Eye Care cover screenshot"
+          git add -A public/images/work src/data.ts
+          git commit -m "Use new Optsam Eye Care cover screenshot"
           git push
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="failure" -f context="cover-update" -f description="Cover update failed" || true
