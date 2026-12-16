@@ -1,0 +1,14 @@
+name: Test checkout
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: galaxymushi/school-management
+          ref: main
+      - run: ls
