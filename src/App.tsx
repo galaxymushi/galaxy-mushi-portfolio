@@ -51,7 +51,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop />
-        <a href="#main" className="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+        <a href="#main" className="sr-only z-[100] rounded-full bg-white px-5 py-3 text-[#07090f] focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content
         </a>
         <div className="flex min-h-svh flex-col">
