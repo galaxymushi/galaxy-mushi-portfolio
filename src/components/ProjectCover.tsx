@@ -13,9 +13,9 @@ export function ProjectCover({ project, className }: { project: Project; classNa
   if (!cover) return null
 
   return (
-    <div className={cx('relative isolate flex size-full flex-col justify-between overflow-hidden bg-ink p-5 text-white sm:p-6', className)}>
-      <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-56 rounded-full bg-brand/45 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-12 size-48 rounded-full bg-sun/20 blur-3xl" />
+    <div className={cx('relative isolate flex size-full flex-col justify-between overflow-hidden bg-[#0a0d18] p-5 text-white sm:p-6', className)}>
+      <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-56 rounded-full bg-brand/40 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-12 size-48 rounded-full bg-peach/15 blur-3xl" />
       <svg
         viewBox="0 0 200 200"
         aria-hidden
@@ -29,7 +29,7 @@ export function ProjectCover({ project, className }: { project: Project; classNa
 
       <div className="relative flex flex-col gap-3">
         <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-2.5 py-1 text-[10.5px] font-medium tracking-wide text-white/75 ring-1 ring-white/15 ring-inset">
-          <span className="size-1.5 rounded-full bg-peach-2" aria-hidden />
+          <span className="size-1.5 rounded-full bg-peach" aria-hidden />
           {cover.kicker}
         </span>
         <p className="display whitespace-nowrap text-[clamp(1.55rem,1.15rem+1.6vw,2.15rem)] leading-[0.95] text-white">
@@ -57,7 +57,7 @@ export function ProjectCover({ project, className }: { project: Project; classNa
           ))}
         </div>
         <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold tracking-[0.12em] text-white/50 uppercase">
-          <span className="size-1.5 rounded-full bg-[#63c08b]" aria-hidden />
+          <span className="size-1.5 rounded-full bg-success" aria-hidden />
           Live on Vercel
         </span>
       </div>
