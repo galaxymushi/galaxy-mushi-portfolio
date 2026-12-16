@@ -28,6 +28,7 @@ jobs:
           STATUS=$?
           if [ $STATUS -ne 0 ]; then
             cat deploy.log
-            gh issue create --repo galaxymushi/galaxy-mushi-portfolio --title "Deploy school-management failed" --body "$(cat deploy.log | head -c 6000)" || true
+            jq -n --arg body "$(cat deploy.log | head -c 6000)" '{title:"Deploy school-management failed", body:$body}' > issue.json
+            curl -s -X POST -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github.v3+json" https://api.github.com/repos/galaxymushi/galaxy-mushi-portfolio/issues -d @issue.json
             exit 1
           fi
